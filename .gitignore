@@ -1,0 +1,50 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies
+node_modules
+
+# Source code - PROTECTED, DO NOT COMMIT
+src/
+*.tsx
+*.ts
+!dist/**/*.ts
+!dist/**/*.tsx
+
+# Build output - include for deployment
+# dist - commented out to include build for deployment
+# dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.production
+
+# Dev certificates
+.cert
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Testing
+coverage
+

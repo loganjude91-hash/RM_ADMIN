@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete All Products</title>
+</head>
+<body>
+    <h1>Delete All Products</h1>
+    <button id="deleteBtn" onclick="deleteAllProducts()">Delete All Products</button>
+    <div id="result"></div>
+
+    <script>
+        async function deleteAllProducts() {
+            const btn = document.getElementById('deleteBtn');
+            const resultDiv = document.getElementById('result');
+            
+            btn.disabled = true;
+            btn.textContent = 'Deleting...';
+            resultDiv.textContent = '';
+
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) {
+                    resultDiv.textContent = 'Error: Please login first to get authentication token';
+                    resultDiv.style.color = 'red';
+                    btn.disabled = false;
+                    btn.textContent = 'Delete All Products';
+                    return;
+                }
+
+                const response = await fetch('/api/products/list/all', {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.textContent = `✅ Success: ${data.message || 'All products deleted'}\nDeleted count: ${data.deletedCount || 0}`;
+                    resultDiv.style.color = 'green';
+                } else {
+                    resultDiv.textContent = `❌ Error: ${data.message || 'Failed to delete products'}`;
+                    resultDiv.style.color = 'red';
+                }
+            } catch (error) {
+                resultDiv.textContent = `❌ Error: ${error.message}`;
+                resultDiv.style.color = 'red';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Delete All Products';
+            }
+        }
+    </script>
+</body>
+</html>
+
